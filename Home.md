@@ -53,6 +53,11 @@ Add these containers:
 
 `ldapadd -xWvD "cn=admin,dc=example,dc=org" -H ldapi:/// -f containers.ldif`
 
+Configure ldapscripts through /etc/ldapscripts/ldapscripts.conf, set BINDDN and other options you need. Then set the secret file:
+
+`echo -n 'secret' > /etc/ldapscripts/ldapscripts.passwd`
+'chmod 600 /etc/ldapscripts/ldapscripts.passwd`
+
 Now you can add users and groups:
 * Add user: `sudo ldapadduser george pro`
 * Change user's Password: `sudo ldapsetpasswd george`
