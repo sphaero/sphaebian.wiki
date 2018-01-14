@@ -67,3 +67,7 @@ Now you can add users and groups:
 * Add group: `sudo ldapaddgroup testgroup`
 * Add user to a group: `sudo ldapaddusertogroup george testgroup`
 * Remove user from a group: `sudo ldapdeleteuserfromgroup george testgroup`
+
+## LDAP Client
+
+Just install libpam-ldapd it should ask all details, you might also want to install nslcd
