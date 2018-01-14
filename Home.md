@@ -27,6 +27,7 @@ add: olcTLSCertificateFile
 olcTLSCertificateFile: /etc/ssl/certs/server-cert.pem
 ```
 Add these changes:
+
 `ldapmodify -Y EXTERNAL -H ldapi:/// -f ./config.ldif`
 
 Create containers for the users and groups and a user group
@@ -49,5 +50,13 @@ cn: users
 gidNumber: 1000
 ```
 Add these containers:
+
 `ldapadd -xWvD "cn=admin,dc=example,dc=org" -H ldapi:/// -f containers.ldif`
 
+Now you can add users and groups:
+* Add user: `sudo ldapadduser george pro`
+* Change user's Password: `sudo ldapsetpasswd george`
+* Delete user: `sudo ldapdeleteuser george`
+* Add group: `sudo ldapaddgroup testgroup`
+* Add user to a group: `sudo ldapaddusertogroup george testgroup`
+* Remove user from a group: `sudo ldapdeleteuserfromgroup george testgroup`
