@@ -1,7 +1,6 @@
-Welcome to the sphaebian wiki!
+Welcome to the sphaebian wiki! What follows are instructions for setting up services.
 
-LDAP SERVER
------------
+# LDAP SERVER
 
 Mostly from the [Debian Wiki](https://wiki.debian.org/LDAP/OpenLDAPSetup)
 
@@ -71,3 +70,124 @@ Now you can add users and groups:
 ## LDAP Client
 
 Just install libpam-ldapd it should ask all details, you might also want to install nslcd
+
+# SMTP Server
+
+This postfix setup will use authentication! Also see the [Debian Wiki](https://wiki.debian.org/Postfix). You'll need all steps or know what you are doing.
+
+`sudo apt install postfix sasl2-bin libsasl2-modules`
+
+In /etc/postfix/master.cf uncommment in the smtps service definition every line containing $mua
+
+Add your domain to the config files, so others can't abuse your mailsystem: 
+
+`postconf -e "myorigin = example.org"`
+
+Add your hostname (computer name). (Use command "hostname" at the command-line to display your hostname if not sure.) 
+
+`postconf -e "myhostname=server1.example.org"`
+
+Enable mail delivery to users homedir using Maildir:
+
+```
+postconf -e "home_mailbox = .Maildir/"
+postconf -e "mailbox_command = "
+```
+
+Or if you use dovecot you can use the dovecot delivery agent:
+
+`postconf -e "mailbox_command = mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT""'
+
+Add TLS/SSL
+```
+postconf -e smtpd_tls_security_level=may
+postconf -# smtpd_use_tls
+postconf -# smtpd_enforce_tls
+```
+
+Enable authentication through sasl. Create a file /etc/postfix/sasl/smtpd.conf:
+```
+pwcheck_method: saslauthd
+mech_list: PLAIN LOGIN
+```
+
+Setup a separate saslauthd process to be used from Postfix:
+Create a copy of saslauthd's config file
+
+`cp /etc/default/saslauthd /etc/default/saslauthd-postfix`
+
+and edit it
+
+```
+START=yes
+DESC="SASL Auth. Daemon for Postfix"
+NAME="saslauthd-postf"      # max. 15 char.
+# Option -m sets working dir for saslauthd (contains socket)
+OPTIONS="-c -m /var/spool/postfix/var/run/saslauthd"        # postfix/smtp in chroot()
+```
+Create required subdirectories in postfix chroot directory:
+
+`dpkg-statoverride --add root sasl 710 /var/spool/postfix/var/run/saslauthd`
+
+Add the user "postfix" to the group "sasl":
+
+`adduser postfix sasl`
+
+Restart saslauthd:
+
+```
+systemctl restart saslauthd
+```
+Edit Postfix configuration:
+
+```
+postconf -e 'smtpd_sasl_local_domain = $myhostname'
+postconf -e 'smtpd_sasl_auth_enable = yes'
+postconf -e 'broken_sasl_auth_clients = yes'
+postconf -e 'smtpd_sasl_security_options = noanonymous'
+```
+Edit or add the following settings is /etc/postfix/main.cf and suit them to your setup
+```
+# TLS parameters
+smtpd_tls_cert_file=/etc/letsencrypt/live/smtp.example.org/fullchain.pem
+smtpd_tls_key_file=/etc/letsencrypt/live/smtp.example.org/privkey.pem
+```
+
+If you have a relay server (i.e. your ISP mail server):
+
+`postconf -e "relayhost = smtp.xs4all.nl"`
+
+Setup some spam prevention by appending this to the /etc/postfix/main.cf:
+
+```
+smtpd_recipient_restrictions = permit_mynetworks,
+        permit_sasl_authenticated,
+        reject_invalid_hostname,
+        reject_unknown_recipient_domain,
+        reject_unauth_destination,
+        check_sender_access hash:/etc/postfix/access,
+        reject_rbl_client sbl.spamhaus.org,
+        check_policy_service inet:127.0.0.1:10023,
+        permit
+
+smtpd_helo_restrictions = reject_invalid_helo_hostname,
+        reject_non_fqdn_helo_hostname,
+        reject_unknown_helo_hostname
+
+smtpd_client_restrictions = permit_mynetworks, 
+        check_client_access hash:/etc/postfix/access, 
+        reject_rbl_client  dul.dnsbl.sorbs.net, 
+        reject_rbl_client sbl-xbl.spamhaus.org
+```
+Since google.com is often listed on blacklists it might be convenient to add it to a whitelist. We can use the /etc/postfix/access file for this:
+```
+job.com REJECT
+google.com OK
+```
+`postmap /etc/postfix/access`
+
+Finally restart postfix and check the logs
+```
+systemctl restart postfix
+journalctl -ef
+```
