@@ -192,7 +192,7 @@ systemctl restart postfix
 journalctl -ef
 ```
 
-# Dovecot IMAP server
+# IMAP Server
 
 This is quite easy. The setup will use IMAP(s) and Maildir
 
