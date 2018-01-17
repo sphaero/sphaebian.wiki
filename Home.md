@@ -96,7 +96,7 @@ postconf -e "mailbox_command = "
 
 Or if you use dovecot you can use the dovecot delivery agent:
 
-`postconf -e "mailbox_command = mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT""'
+`postconf -e "mailbox_command = mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT""`
 
 Add TLS/SSL
 ```
