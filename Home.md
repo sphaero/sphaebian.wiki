@@ -205,8 +205,8 @@ passdb {
 }
 protocols = imap
 ssl = yes
-ssl_cert = </etc/letsencrypt/live/imap.sphaero.org/fullchain.pem
-ssl_key = </etc/letsencrypt/live/imap.sphaero.org/privkey.pem
+ssl_cert = </etc/letsencrypt/live/imap.example.org/fullchain.pem
+ssl_key = </etc/letsencrypt/live/imap.example.org/privkey.pem
 service auth {
         user = root
 }
@@ -216,7 +216,7 @@ userdb {
 protocol lda {
         mail_plugin_dir = /usr/lib/dovecot/modules
         mail_plugins = sieve
-        postmaster_address = support@sphaero.org
+        postmaster_address = support@example.org
 }
 ```
 Optionally enable the dovecot deliver agent in Postfix:
