@@ -96,7 +96,7 @@ postconf -e "mailbox_command = "
 
 Or if you use dovecot you can use the dovecot delivery agent:
 
-`postconf -e "mailbox_command = mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT""`
+`postconf -e "mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT""`
 
 Add TLS/SSL
 ```
@@ -191,3 +191,40 @@ Finally restart postfix and check the logs
 systemctl restart postfix
 journalctl -ef
 ```
+
+# Dovecot IMAP server
+
+This is quite easy. The setup will use IMAP(s) and Maildir
+
+Create /etc/dovecot/local.conf:
+```
+mail_location = maildir:~/.Maildir
+#mail_debug=yes
+passdb {
+        driver = pam
+}
+protocols = imap
+ssl = yes
+ssl_cert = </etc/letsencrypt/live/imap.sphaero.org/fullchain.pem
+ssl_key = </etc/letsencrypt/live/imap.sphaero.org/privkey.pem
+service auth {
+        user = root
+}
+userdb {
+        driver = passwd
+}
+protocol lda {
+        mail_plugin_dir = /usr/lib/dovecot/modules
+        mail_plugins = sieve
+        postmaster_address = support@sphaero.org
+}
+```
+Optionally enable the dovecot deliver agent in Postfix:
+```
+postconf -e "mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT""
+systemctl restart postfix
+```
+
+Restart dovecot:
+
+`systemctl restart dovecot`
