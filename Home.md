@@ -170,10 +170,6 @@ smtpd_recipient_restrictions = permit_mynetworks,
         check_policy_service inet:127.0.0.1:10023,
         permit
 
-smtpd_helo_restrictions = reject_invalid_helo_hostname,
-        reject_non_fqdn_helo_hostname,
-        reject_unknown_helo_hostname
-
 smtpd_client_restrictions = permit_mynetworks, 
         check_client_access hash:/etc/postfix/access, 
         reject_rbl_client  dul.dnsbl.sorbs.net, 
