@@ -201,7 +201,7 @@ example.org    anything
 @example.org   userfoo
 foo.bar        anything
 info@foo.bar   someuser
-@foor.bar      userfoo #receives all addresses @foo.bar
+@foo.bar      userfoo #receives all addresses @foo.bar
 ```
 Create the virtual hashmap and activate the config by reloading postfix
 ```
