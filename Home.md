@@ -191,6 +191,23 @@ Finally restart postfix and check the logs
 systemctl restart postfix
 journalctl -ef
 ```
+## Mapping other domains
+
+`postconf -e "virtual_maps = hash:/etc/postfix/virtual"`
+
+In /etc/postfix/virtual create a map as follows:
+```
+example.org    anything
+@example.org   userfoo
+foo.bar        anything
+info@foo.bar   someuser
+@foor.bar      userfoo #receives all addresses @foo.bar
+```
+Create the virtual hashmap and activate the config by reloading postfix
+```
+postmap /etc/postfix/virtual
+systemctl reload postfix
+```
 
 # IMAP Server
 
