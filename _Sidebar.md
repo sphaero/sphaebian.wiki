@@ -1,2 +1,2 @@
-[Base Server](/wiki)
+[Base Server]()
 [Certificates](Certificates)
