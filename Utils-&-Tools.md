@@ -1,3 +1,13 @@
+# Auto update
+
+`apt install cron-apt`
+
+to enable automatic upgrade:
+
+```
+echo "upgrade -y" > /etc/cron-apt/action.d/5-upgrade
+```
+
 # Synthing
 
 `apt install syncthing`
