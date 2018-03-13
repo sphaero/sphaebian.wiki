@@ -7,6 +7,8 @@ to enable automatic upgrade:
 ```
 echo "upgrade -y" > /etc/cron-apt/action.d/5-upgrade
 ```
+on Ubuntu you might want to install 'unattended-upgrades' and uncomment the 
+`// "${distro_id}:${distro_codename}-updates";` line in /etc/apt/apt.conf.d/50unattended-upgrades
 
 # Synthing
 
