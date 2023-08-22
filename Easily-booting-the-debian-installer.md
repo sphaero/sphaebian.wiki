@@ -1,5 +1,3 @@
-# Easily booting the debian installer
-
 Booting the installer can be bothersome. Usually all you need is the Netboot installer. The only thing we need to do is to load the installer's kernel and initrd or the mini.iso for external media!!!
 
 ## Required files
