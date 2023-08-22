@@ -1,5 +1,7 @@
 Booting the installer can be bothersome. Usually all you need is the Netboot installer. The only thing we need to do is to load the installer's kernel and initrd or the mini.iso for external media!!!
 
+You can replace the qemu-system-x86_64 command with kvm if this is supported on your system!
+
 ## Required files
 
 Just download the [netboot files](https://d-i.debian.org/daily-images/amd64/daily/netboot/debian-installer/amd64/) of the installer.
@@ -67,3 +69,13 @@ dd if=mini.iso bs=1M of=/dev/yourdevice status=progress conv=fsync
 The `status=progress conv=fsync` is optional!
  
 When finished just boot the system from the drive
+
+# Qemu with a HD image
+
+Create an image:
+
+```
+ qemu-img create -f qcow2 install.img 2048M
+```
+
+append `-hda install.img` to the qemu command line options
