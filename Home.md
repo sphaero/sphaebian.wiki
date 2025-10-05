@@ -101,6 +101,7 @@ Or if you use dovecot you can use the dovecot delivery agent:
 Add TLS/SSL
 ```
 postconf -e smtpd_tls_security_level=may
+postconf -e smtp_tls_security_level=may
 postconf -# smtpd_use_tls
 postconf -# smtpd_enforce_tls
 ```
