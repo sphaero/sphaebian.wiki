@@ -205,6 +205,44 @@ postmap /etc/postfix/virtual
 systemctl reload postfix
 ```
 
+## DKIM
+
+Todo: https://maxadamski.com/blog/2025/10/email.html
+```
+apt install opendkim
+```
+Generate a dkim keypair
+```
+sudo -u opendkim opendkim-genkey -D /etc/dkimkeys -d example.org -s example.dkim.key
+```
+
+Add or edit the following keys in /etc/opendkim.conf
+
+```
+Domain   example.org
+Selector example.dkim.key
+KeyFile  /etc/dkimkeys/example.dkim.key.private
+Socket   inet:8891@localhost
+```
+
+postfix/main.cf add:
+
+```
+# DKIM
+smtpd_milters = inet:localhost:8891
+non_smtpd_milters = inet:localhost:8891
+milter_default_action = accept
+```
+restart opendkim:
+
+```
+systemctl restart opendkim
+```
+You should publish the dkim public key in DNS:
+```
+TXT	example.org._domainkey	v=DKIM1; k=rsa; s=email; p=<pubkey>
+```
+
 # IMAP Server
 
 This is quite easy. The setup will use IMAP(s) and Maildir
