@@ -213,15 +213,15 @@ apt install opendkim
 ```
 Generate a dkim keypair
 ```
-sudo -u opendkim opendkim-genkey -D /etc/dkimkeys -d example.org -s example.dkim.key
+sudo -u opendkim opendkim-genkey -D /etc/dkimkeys -d example.org -s dkimkey
 ```
 
 Add or edit the following keys in /etc/opendkim.conf
 
 ```
 Domain   example.org
-Selector example.dkim.key
-KeyFile  /etc/dkimkeys/example.dkim.key.private
+Selector dkimkey
+KeyFile  /etc/dkimkeys/dkimkey.private
 Socket   inet:8891@localhost
 ```
 
