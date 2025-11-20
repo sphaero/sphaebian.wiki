@@ -102,8 +102,6 @@ Add TLS/SSL
 ```
 postconf -e smtpd_tls_security_level=may
 postconf -e smtp_tls_security_level=may
-postconf -# smtpd_use_tls
-postconf -# smtpd_enforce_tls
 ```
 
 Enable authentication through sasl. Create a file /etc/postfix/sasl/smtpd.conf:
@@ -246,29 +244,39 @@ TXT	example.org._domainkey	v=DKIM1; k=rsa; s=email; p=<pubkey>
 
 # IMAP Server
 
+`apt install dovecot-imapd`
+
 This is quite easy. The setup will use IMAP(s) and Maildir
 
 Create /etc/dovecot/local.conf:
 ```
-mail_location = maildir:~/.Maildir
-#mail_debug=yes
-passdb {
-        driver = pam
+
+mail_driver = maildir
+mail_path = ~/.Maildir
+#maildir_very_dirty_syncs = yes
+mail_max_userip_connections=50
+
+protocols {
+        imap = yes
+#        lmtp = yes
 }
-protocols = imap
+
 ssl = yes
-ssl_cert = </etc/letsencrypt/live/imap.example.org/fullchain.pem
-ssl_key = </etc/letsencrypt/live/imap.example.org/privkey.pem
-service auth {
-        user = root
+ssl_server_cert_file = /etc/letsencrypt/live/imap.sphaero.org/fullchain.pem
+ssl_server_key_file = /etc/letsencrypt/live/imap.sphaero.org/privkey.pem
+#service auth {
+#        user = root
+#}
+userdb passwd {
+#        driver = passwd
 }
-userdb {
-        driver = passwd
+passdb pam {
 }
+
 protocol lda {
         mail_plugin_dir = /usr/lib/dovecot/modules
         mail_plugins = sieve
-        postmaster_address = support@example.org
+        postmaster_address = arnaud@sphaero.org
 }
 ```
 Optionally enable the dovecot deliver agent in Postfix:
