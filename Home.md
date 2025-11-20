@@ -288,3 +288,21 @@ systemctl restart postfix
 Restart dovecot:
 
 `systemctl restart dovecot`
+
+
+# TWeaks
+
+Some final tweaks which are not essential:
+
+In nslcd.conf add the line:
+
+```
+validnames /.*/
+```
+This will prevent warnings about the pam_unix_non_existent user
+
+Slapd will generate warnings about unrecognized control: 1.3.6.1.4.1.42.2.27.8.5.1.
+
+This can be fixed by loading a ppolicy overlay (ppolicy.la) in slapd. 
+
+To fix: Create a file load-ppolicy.ldif, Enable the overlay on the database, Create add-ppolicy-overlay.ldif and load it all. Too much work to document :disappointed: 
