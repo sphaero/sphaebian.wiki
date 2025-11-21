@@ -110,6 +110,8 @@ pwcheck_method: saslauthd
 mech_list: PLAIN LOGIN
 ```
 
+This is currently [broken in Debian trixie](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1110485)!
+
 Setup a separate saslauthd process to be used from Postfix:
 Create a copy of saslauthd's config file
 
