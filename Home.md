@@ -206,7 +206,7 @@ systemctl reload postfix
 
 ## DKIM
 
-Todo: https://maxadamski.com/blog/2025/10/email.html
+Ref: https://maxadamski.com/blog/2025/10/email.html
 ```
 apt install opendkim
 ```
@@ -241,6 +241,21 @@ You should publish the dkim public key in DNS:
 ```
 TXT	example.org._domainkey	v=DKIM1; k=rsa; s=email; p=<pubkey>
 ```
+
+## SMTPS
+
+Just add to /etc/postfix/master.cf:
+```
+smtps   inet n   -   n   - - smtpd
+      -o syslog_name=postfix/smtps
+      -o smtpd_tls_wrappermode=yes
+      -o smtpd_sasl_auth_enable=yes
+      -o smtpd_reject_unlisted_sender=yes
+      -o smtpd_client_restrictions=permit_sasl_authenticated,reject
+      -o milter_macro_daemon_name=ORIGINATING
+      -o broken_sasl_auth_clients=yes
+```
+restart Postfix!
 
 # IMAP Server
 
