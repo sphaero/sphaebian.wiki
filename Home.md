@@ -262,8 +262,8 @@ protocols {
 }
 
 ssl = yes
-ssl_server_cert_file = /etc/letsencrypt/live/imap.sphaero.org/fullchain.pem
-ssl_server_key_file = /etc/letsencrypt/live/imap.sphaero.org/privkey.pem
+ssl_server_cert_file = /etc/ssl/imap.example.org/fullchain.pem
+ssl_server_key_file = /etc/ssl/imap.example.org/privkey.pem
 #service auth {
 #        user = root
 #}
@@ -279,6 +279,8 @@ protocol lda {
         postmaster_address = arnaud@sphaero.org
 }
 ```
+Comment the `!include conf.d/*.conf` line in dovecot.conf. 
+
 Optionally enable the dovecot deliver agent in Postfix:
 ```
 postconf -e "mailbox_command = /usr/lib/dovecot/dovecot-lda -f "$SENDER" -a "$RECIPIENT""
