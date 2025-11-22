@@ -142,6 +142,7 @@ systemctl restart saslauthd
 Edit Postfix configuration:
 
 ```
+postconf -e 'cyrus_sasl_config_path = /etc/postfix/sasl'   # important undocumented fix for Debian Trixie
 postconf -e 'smtpd_sasl_local_domain = $myhostname'
 postconf -e 'smtpd_sasl_auth_enable = yes'
 postconf -e 'broken_sasl_auth_clients = yes'
